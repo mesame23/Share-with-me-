@@ -1,0 +1,281 @@
+{
+  "entities": {
+    "AppConfig": {
+      "title": "AppConfig",
+      "description": "Global application configuration controlled by the developer.",
+      "type": "object",
+      "properties": {
+        "appName": { "type": "string", "maxLength": 60 },
+        "tagline": { "type": "string", "maxLength": 160 },
+        "accentIntensity": { "type": "string", "enum": ["royal", "champagne", "amber"] },
+        "xpPerLike": { "type": "number" },
+        "xpPerComment": { "type": "number" },
+        "xpPerPost": { "type": "number" },
+        "xpPerReel": { "type": "number" },
+        "xpPerStory": { "type": "number" },
+        "xpPerLevel": { "type": "number" },
+        "enableReels": { "type": "boolean" },
+        "enableStories": { "type": "boolean" },
+        "enableAI": { "type": "boolean" },
+        "enableRegistration": { "type": "boolean" },
+        "announcement": { "type": "string", "maxLength": 300 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["appName", "xpPerLike", "xpPerComment", "xpPerPost", "xpPerLevel"]
+    },
+    "VerificationBadge": {
+      "title": "VerificationBadge",
+      "description": "Custom verification badge created by the app developer.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "maxLength": 80 },
+        "category": { "type": "string", "enum": ["game_dev", "game_company", "business", "global_celebrity", "local_celebrity", "founder", "custom"] },
+        "icon": { "type": "string", "maxLength": 40 },
+        "color": { "type": "string", "maxLength": 30 },
+        "description": { "type": "string", "maxLength": 200 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "category", "icon", "color"]
+    },
+    "LevelPerk": {
+      "title": "LevelPerk",
+      "description": "Unlockable perk awarded when users reach a specific XP level.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "maxLength": 80 },
+        "description": { "type": "string", "maxLength": 240 },
+        "requiredLevel": { "type": "number" },
+        "icon": { "type": "string", "maxLength": 40 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "description", "requiredLevel", "icon"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Public profile document without PII.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "displayName": { "type": "string", "maxLength": 80 },
+        "username": { "type": "string", "maxLength": 40 },
+        "bio": { "type": "string", "maxLength": 300 },
+        "avatarUrl": { "type": "string", "maxLength": 500 },
+        "coverUrl": { "type": "string", "maxLength": 500 },
+        "role": { "type": "string", "enum": ["user", "admin"] },
+        "xp": { "type": "number" },
+        "level": { "type": "number" },
+        "followersCount": { "type": "number" },
+        "followingCount": { "type": "number" },
+        "likesCount": { "type": "number" },
+        "badgeId": { "type": "string", "maxLength": 128 },
+        "badgeName": { "type": "string", "maxLength": 80 },
+        "badgeIcon": { "type": "string", "maxLength": 40 },
+        "badgeColor": { "type": "string", "maxLength": 30 },
+        "verificationStatus": { "type": "string", "enum": ["none", "pending", "approved", "rejected"] },
+        "rejectionMessage": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "username", "role", "xp", "level"]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Isolated PII document for email and phone.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      }
+    },
+    "Post": {
+      "title": "Post",
+      "description": "Facebook-style feed post.",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string", "maxLength": 128 },
+        "authorName": { "type": "string", "maxLength": 80 },
+        "authorUsername": { "type": "string", "maxLength": 40 },
+        "authorAvatar": { "type": "string", "maxLength": 500 },
+        "authorBadgeIcon": { "type": "string", "maxLength": 40 },
+        "authorBadgeColor": { "type": "string", "maxLength": 30 },
+        "authorBadgeName": { "type": "string", "maxLength": 80 },
+        "content": { "type": "string", "maxLength": 2000 },
+        "imageUrl": { "type": "string", "maxLength": 500 },
+        "category": { "type": "string", "maxLength": 60 },
+        "isFeatured": { "type": "boolean" },
+        "likesCount": { "type": "number" },
+        "commentsCount": { "type": "number" },
+        "sharesCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorId", "authorName", "content", "likesCount", "commentsCount"]
+    },
+    "Reel": {
+      "title": "Reel",
+      "description": "TikTok-style vertical video or cinematic motion showcase.",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string", "maxLength": 128 },
+        "authorName": { "type": "string", "maxLength": 80 },
+        "authorUsername": { "type": "string", "maxLength": 40 },
+        "authorAvatar": { "type": "string", "maxLength": 500 },
+        "authorBadgeIcon": { "type": "string", "maxLength": 40 },
+        "authorBadgeColor": { "type": "string", "maxLength": 30 },
+        "authorBadgeName": { "type": "string", "maxLength": 80 },
+        "title": { "type": "string", "maxLength": 160 },
+        "description": { "type": "string", "maxLength": 600 },
+        "mediaUrl": { "type": "string", "maxLength": 500 },
+        "mediaType": { "type": "string", "enum": ["image", "video"] },
+        "audioLabel": { "type": "string", "maxLength": 100 },
+        "likesCount": { "type": "number" },
+        "commentsCount": { "type": "number" },
+        "sharesCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorId", "authorName", "title", "mediaUrl", "mediaType"]
+    },
+    "Story": {
+      "title": "Story",
+      "description": "Instagram-style story frame.",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string", "maxLength": 128 },
+        "authorName": { "type": "string", "maxLength": 80 },
+        "authorAvatar": { "type": "string", "maxLength": 500 },
+        "authorBadgeIcon": { "type": "string", "maxLength": 40 },
+        "authorBadgeColor": { "type": "string", "maxLength": 30 },
+        "mediaUrl": { "type": "string", "maxLength": 500 },
+        "caption": { "type": "string", "maxLength": 240 },
+        "viewsCount": { "type": "number" },
+        "likesCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorId", "authorName", "mediaUrl"]
+    },
+    "Comment": {
+      "title": "Comment",
+      "description": "Comment on a post or reel.",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string", "maxLength": 128 },
+        "authorName": { "type": "string", "maxLength": 80 },
+        "authorAvatar": { "type": "string", "maxLength": 500 },
+        "authorBadgeIcon": { "type": "string", "maxLength": 40 },
+        "authorBadgeColor": { "type": "string", "maxLength": 30 },
+        "text": { "type": "string", "maxLength": 600 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorId", "authorName", "text"]
+    },
+    "VerificationRequest": {
+      "title": "VerificationRequest",
+      "description": "User application for a custom verification badge.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128 },
+        "displayName": { "type": "string", "maxLength": 80 },
+        "username": { "type": "string", "maxLength": 40 },
+        "avatarUrl": { "type": "string", "maxLength": 500 },
+        "category": { "type": "string", "enum": ["game_dev", "game_company", "business", "global_celebrity", "local_celebrity"] },
+        "fullName": { "type": "string", "maxLength": 120 },
+        "country": { "type": "string", "maxLength": 80 },
+        "portfolioLink": { "type": "string", "maxLength": 300 },
+        "reason": { "type": "string", "maxLength": 1000 },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "assignedBadgeId": { "type": "string", "maxLength": 128 },
+        "rejectionMessage": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "reviewedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "category", "fullName", "country", "reason", "status"]
+    },
+    "Follow": {
+      "title": "Follow",
+      "description": "Follower to following relationship.",
+      "type": "object",
+      "properties": {
+        "followerId": { "type": "string", "maxLength": 128 },
+        "followingId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["followerId", "followingId"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "User notification including verification decisions and level ups.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 120 },
+        "message": { "type": "string", "maxLength": 600 },
+        "type": { "type": "string", "enum": ["verification_approved", "verification_rejected", "level_up", "interaction", "system"] },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "message", "type", "read"]
+    }
+  },
+  "firestore": {
+    "/config/{configId}": {
+      "schema": { "$ref": "AppConfig" },
+      "description": "Global application settings managed by admin."
+    },
+    "/badges/{badgeId}": {
+      "schema": { "$ref": "VerificationBadge" },
+      "description": "Custom verification badge definitions."
+    },
+    "/perks/{perkId}": {
+      "schema": { "$ref": "LevelPerk" },
+      "description": "Unlockable perks by XP level."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "UserProfile" },
+      "description": "Public user profiles."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "UserPrivateInfo" },
+      "description": "Private PII (email, phone) strictly accessible only by owner and admin."
+    },
+    "/posts/{postId}": {
+      "schema": { "$ref": "Post" },
+      "description": "Feed posts."
+    },
+    "/posts/{postId}/likes/{userId}": {
+      "schema": { "type": "object" },
+      "description": "Post likes subcollection."
+    },
+    "/posts/{postId}/comments/{commentId}": {
+      "schema": { "$ref": "Comment" },
+      "description": "Post comments subcollection."
+    },
+    "/reels/{reelId}": {
+      "schema": { "$ref": "Reel" },
+      "description": "Short vertical reels."
+    },
+    "/reels/{reelId}/likes/{userId}": {
+      "schema": { "type": "object" },
+      "description": "Reel likes subcollection."
+    },
+    "/reels/{reelId}/comments/{commentId}": {
+      "schema": { "$ref": "Comment" },
+      "description": "Reel comments subcollection."
+    },
+    "/stories/{storyId}": {
+      "schema": { "$ref": "Story" },
+      "description": "Instagram-style stories."
+    },
+    "/verificationRequests/{requestId}": {
+      "schema": { "$ref": "VerificationRequest" },
+      "description": "Verification requests submitted by users."
+    },
+    "/follows/{followId}": {
+      "schema": { "$ref": "Follow" },
+      "description": "Follow relationships."
+    },
+    "/notifications/{notifId}": {
+      "schema": { "$ref": "Notification" },
+      "description": "User notifications."
+    }
+  }
+}

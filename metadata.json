@@ -1,0 +1,6 @@
+{
+  "name": "Share with me",
+  "description": "منصة تواصل اجتماعي فاخرة باللون الأسود والذهبي تجمع بين المنشورات والفيديوهات القصيرة والحالات ونظام المستوى والتوثيق المخصص وغرفة تحكم المطور مع ذكاء اصطناعي مدمج.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

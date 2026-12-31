@@ -1,0 +1,243 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-obsidian-950: #080706;
+  --color-obsidian-900: #110f0c;
+  --color-obsidian-850: #17140f;
+  --color-obsidian-800: #1e1a13;
+  --color-gold-200: #f9e8a8;
+  --color-gold-300: #edd078;
+  --color-gold-400: #d9b44a;
+  --color-gold-500: #c69a2c;
+  --color-gold-600: #9f781c;
+  --color-gold-700: #755613;
+  --color-cream-100: #f7f1e3;
+  --color-cream-300: #cfc4ad;
+  --color-cream-500: #948973;
+
+  --font-display: "Cinzel", "Amiri", Georgia, serif;
+  --font-sans: "Cairo", system-ui, -apple-system, sans-serif;
+  --font-serif-ar: "Amiri", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    background-color: #080706;
+    color: #f7f1e3;
+    font-family: "Cairo", system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #080706;
+    color: #f7f1e3;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0d0b08;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(212, 175, 55, 0.35);
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(212, 175, 55, 0.6);
+  }
+}
+
+/* Luxury Metallic Gold Helpers */
+.gold-text-gradient {
+  background: linear-gradient(125deg, #f9e8a8 0%, #d9b44a 45%, #a87e1c 75%, #f5d87f 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.gold-btn {
+  background: linear-gradient(120deg, #e8c766 0%, #c69a2c 55%, #a87c18 100%);
+  color: #0c0a07;
+  font-weight: 700;
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), filter 180ms ease, box-shadow 180ms ease;
+}
+
+.gold-btn:hover:not(:disabled) {
+  filter: brightness(1.08);
+  box-shadow: 0 8px 24px -6px rgba(212, 175, 55, 0.4);
+}
+
+.gold-btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.gold-hairline {
+  border-color: rgba(212, 175, 55, 0.22);
+}
+
+.obsidian-surface {
+  background: linear-gradient(160deg, rgba(24, 21, 16, 0.96) 0%, rgba(13, 11, 8, 0.98) 100%);
+  border: 1px solid rgba(212, 175, 55, 0.18);
+}
+
+/* Ornate Slanted Luxury Input Fields (Requested by User: مزخرفة ومائلة) */
+.ornate-slant-wrap {
+  position: relative;
+  transform: skewX(-10deg);
+  background: linear-gradient(135deg, rgba(26, 22, 15, 0.92) 0%, rgba(12, 10, 7, 0.96) 100%);
+  border: 1px solid rgba(212, 175, 55, 0.38);
+  box-shadow:
+    inset 0 1px 0 rgba(249, 232, 168, 0.14),
+    0 10px 24px -12px rgba(0, 0, 0, 0.85);
+  transition: border-color 200ms ease, box-shadow 200ms ease, transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ornate-slant-wrap::before,
+.ornate-slant-wrap::after {
+  content: "";
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-color: #edd078;
+  pointer-events: none;
+  transition: width 200ms ease, height 200ms ease, border-color 200ms ease;
+}
+
+.ornate-slant-wrap::before {
+  top: -1px;
+  right: -1px;
+  border-top: 2px solid #edd078;
+  border-right: 2px solid #edd078;
+}
+
+.ornate-slant-wrap::after {
+  bottom: -1px;
+  left: -1px;
+  border-bottom: 2px solid #edd078;
+  border-left: 2px solid #edd078;
+}
+
+.ornate-slant-wrap:focus-within {
+  border-color: rgba(245, 212, 110, 0.9);
+  box-shadow:
+    0 0 0 2px rgba(212, 175, 55, 0.18),
+    inset 0 1px 0 rgba(249, 232, 168, 0.28),
+    0 14px 28px -10px rgba(212, 175, 55, 0.22);
+}
+
+.ornate-slant-wrap:focus-within::before,
+.ornate-slant-wrap:focus-within::after {
+  width: 16px;
+  height: 16px;
+  border-color: #f9e8a8;
+}
+
+.ornate-slant-inner {
+  transform: skewX(10deg);
+}
+
+.ornate-slant-btn {
+  transform: skewX(-10deg);
+  position: relative;
+  overflow: hidden;
+}
+
+.ornate-slant-btn > span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  transform: skewX(10deg);
+}
+
+/* Luxury Ornate Diamond Divider */
+.ornate-divider {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.ornate-divider::before,
+.ornate-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.45), transparent);
+}
+
+/* Story Gold Ring */
+.story-ring {
+  background: conic-gradient(from 0deg, #f9e8a8, #c69a2c, #8a6412, #f5d061, #f9e8a8);
+  padding: 2.5px;
+  border-radius: 9999px;
+}
+
+/* Subtle Ken Burns motion for cinematic vertical reels */
+@keyframes kenBurnsSlow {
+  0% {
+    transform: scale(1) translateY(0%);
+  }
+  50% {
+    transform: scale(1.07) translateY(-1.5%);
+  }
+  100% {
+    transform: scale(1) translateY(0%);
+  }
+}
+
+.reel-ken-burns {
+  animation: kenBurnsSlow 18s ease-in-out infinite;
+}
+
+/* Progress fill for stories */
+@keyframes storyProgress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.story-progress-bar {
+  transform-origin: right center;
+  animation: storyProgress 6s linear forwards;
+}
+
+/* XP bar metallic shimmer */
+@keyframes xpShimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.xp-gold-fill {
+  background: linear-gradient(90deg, #9f781c 0%, #d9b44a 35%, #f9e8a8 50%, #d9b44a 65%, #9f781c 100%);
+  background-size: 200% 100%;
+  animation: xpShimmer 4.5s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reel-ken-burns,
+  .xp-gold-fill,
+  .story-progress-bar {
+    animation: none;
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
